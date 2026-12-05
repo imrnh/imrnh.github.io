@@ -3,6 +3,15 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
+    <script>
+        // Apply stored theme, else system preference, before first paint to avoid a flash
+        (function () {
+            var t = null;
+            try { t = localStorage.getItem("theme"); } catch (e) { /* storage blocked */ }
+            if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+            document.documentElement.setAttribute("data-theme", t);
+        })();
+    </script>
     <title>{{ title | default("Imran Hossen") }}</title>
     <meta name="description" content="Personal website of Imran Hossen — Masters Research student at University College Dublin">
     <link rel="icon" href="/img/research-portfolio-favicon.png">
@@ -20,7 +29,6 @@
                     <span></span><span></span><span></span></button>
                 <div class="nav-links" id="nav-links">
                     <a href="/" {% if page.url == '/' %}class="active"{% endif %}>Home</a>
-                    <a href="/publications/" {% if page.url == '/publications/' %}class="active"{% endif %}>Publications</a>
                     <a href="/research/" {% if page.url == '/research/' %}class="active"{% endif %}>Research</a>
                     <a href="/teaching/" {% if page.url == '/teaching/' %}class="active"{% endif %}>Teaching</a>
                     <a href="/open-source/" {% if page.url == '/open-source/' %}class="active"{% endif %}>Open-Source</a>

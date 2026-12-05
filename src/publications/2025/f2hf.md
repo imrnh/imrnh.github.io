@@ -2,6 +2,7 @@
 title: "F2HF: Feed-forward network as a noisy head filter in vision transformer explanation"
 authors: "**I. Hossen**, K. S. Alam"
 venue: "ICCIT 2025"
+tldr: "Uses the feed-forward network as an attention filter in Vision Transformers, improving IoU by 16.4% over baselines by cutting noise."
 date: 2025-12-19
 year: 2025
 demo_link: "https://interactive.imranhossen.org/f2hf/"

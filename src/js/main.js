@@ -24,24 +24,46 @@
 (function () {
   const themeToggle = document.getElementById("theme-toggle");
   const root = document.documentElement;
-  const storedTheme = localStorage.getItem("theme");
-  
-  // Default to dark mode strongly, regardless of system preference, unless previously changed by user
-  if (storedTheme) {
-    root.setAttribute("data-theme", storedTheme);
-  } else {
-    root.setAttribute("data-theme", "dark");
+  const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+
+  const getStoredTheme = function () {
+    try { return localStorage.getItem("theme"); } catch (e) { return null; }
+  };
+
+  const setStoredTheme = function (theme) {
+    try { localStorage.setItem("theme", theme); } catch (e) { /* storage blocked */ }
+  };
+
+  const currentTheme = function () {
+    return root.getAttribute("data-theme") === "light" ? "light" : "dark";
+  };
+
+  const applyTheme = function (theme) {
+    root.setAttribute("data-theme", theme);
+    if (themeToggle) themeToggle.textContent = theme === "dark" ? "☀" : "☾";
+  };
+
+  // Follow the system theme until the visitor makes an explicit choice via the toggle
+  if (!getStoredTheme()) {
+    applyTheme(systemDark.matches ? "dark" : "light");
+    const onSystemChange = function (e) {
+      if (!getStoredTheme()) applyTheme(e.matches ? "dark" : "light");
+    };
+    if (systemDark.addEventListener) {
+      systemDark.addEventListener("change", onSystemChange);
+    } else if (systemDark.addListener) {
+      systemDark.addListener(onSystemChange); // older Safari
+    }
   }
 
   if (themeToggle) {
     themeToggle.addEventListener("click", function () {
-      const newTheme = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      root.setAttribute("data-theme", newTheme);
-      localStorage.setItem("theme", newTheme);
-      themeToggle.textContent = newTheme === "dark" ? "☀" : "☾";
+      const newTheme = currentTheme() === "dark" ? "light" : "dark";
+      applyTheme(newTheme);
+      setStoredTheme(newTheme);
     });
 
     // Set initial icon
-    themeToggle.textContent = root.getAttribute("data-theme") === "dark" ? "☀" : "☾";
+    themeToggle.textContent = currentTheme() === "dark" ? "☀" : "☾";
   }
 })();

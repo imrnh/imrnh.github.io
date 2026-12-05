@@ -3,7 +3,16 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Research Notes · Imran Hossen</title>
+    <script>
+        // Apply stored theme, else system preference, before first paint to avoid a flash
+        (function () {
+            var t = null;
+            try { t = localStorage.getItem("theme"); } catch (e) { /* storage blocked */ }
+            if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+            document.documentElement.setAttribute("data-theme", t);
+        })();
+    </script>
+    <title>Research · Imran Hossen</title>
     <meta name="description" content="Personal website of Imran Hossen — Masters Research student at University College Dublin">
     <link rel="icon" href="/img/research-portfolio-favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,7 +29,6 @@
                     <span></span><span></span><span></span></button>
                 <div class="nav-links" id="nav-links">
                     <a href="/" >Home</a>
-                    <a href="/publications/" >Publications</a>
                     <a href="/research/" class="active">Research</a>
                     <a href="/teaching/" >Teaching</a>
                     <a href="/open-source/" >Open-Source</a>
@@ -32,48 +40,88 @@
         </nav>
         <main>
             <div class="container">
-                <div class="article-header">
-    <h1>Research Notes</h1>
-    <p class="text-dim">Curated overviews of research topics and completed studies.</p>
-</div>
-<div class="project-grid">
+                <style>
+  .page-title { font: 700 2rem/1.2 var(--mono); margin: 0 0 4px; }
+  .lede { color: var(--fg-dim); margin: 0 0 40px; }
+
+  .timeline { position: relative; margin-left: 8px; padding-left: 28px; border-left: 1.5px dashed var(--fg-dim); }
+  h2.year { position: relative; font: 700 1.5rem/1 var(--mono); margin: 0 0 20px; }
+  h2.year:not(:first-child) { margin-top: 44px; }
+  h2.year::before { content: ""; position: absolute; left: -37px; top: 50%; width: 15px; height: 15px;
+                    margin-top: -7.5px; background: var(--fg); box-shadow: 0 0 0 4px var(--bg); }
+  .item { position: relative; margin: 0 0 30px; }
+  .item::before { content: ""; position: absolute; left: -33px; top: 7px; width: 7px; height: 7px;
+                  background: var(--bg); border: 1.5px solid var(--fg); box-shadow: 0 0 0 4px var(--bg); }
+  .item .title { font: 700 0.98rem/1.45 var(--mono); margin: 0 0 6px; }
+  .item .title a { color: inherit; text-decoration: none; }
+  .item .title a:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
+  .tldr { margin: 0 0 8px; font-size: 0.9rem; line-height: 1.65; font-family: var(--sans); }
+  .tldr b { font: 600 0.76rem var(--mono); color: var(--fg-dim); }
+  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px;
+          font: 0.78rem var(--mono); color: var(--fg-dim); margin: 0; }
+  .meta strong { color: var(--fg); }
+  .links { display: inline-flex; gap: 4px; margin-left: auto; }
+  .ico { position: relative; display: grid; place-items: center; width: 26px; height: 26px;
+         color: var(--fg-dim); border-radius: 6px; text-decoration: none; border: 1px solid transparent; }
+  .ico svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2;
+             stroke-linecap: round; stroke-linejoin: round; }
+  .ico:hover { color: var(--fg); border-color: var(--fg); text-decoration: none; }
+  .ico:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+  .ico::after { content: attr(data-tip); position: absolute; bottom: calc(100% + 6px); left: 50%;
+                transform: translateX(-50%); white-space: nowrap; pointer-events: none;
+                font: 600 0.72rem var(--mono); color: var(--bg); background: var(--fg);
+                padding: 4px 8px; border-radius: 4px; opacity: 0; transition: opacity .12s; z-index: 1; }
+  .ico:hover::after, .ico:focus-visible::after { opacity: 1; }
+  .toggle { font: 600 0.72rem var(--mono); color: var(--fg-dim); background: 0 0; cursor: pointer;
+            border: 1px solid transparent; border-radius: 6px; padding: 0 6px; height: 26px;
+            transition: color .15s, border-color .15s; }
+  .toggle:hover, .toggle.active { color: var(--fg); border-color: var(--fg); }
+  .panel { display: none; margin-top: 10px; }
+  .panel.open { display: block; }
+  .panel--abstract p { margin: 0; font-size: 0.9rem; line-height: 1.65; color: var(--fg-dim); }
+</style>
+
+<h1 class="page-title">Research</h1>
+<p class="lede">Papers and studies, with a short summary of each.</p>
+
+<div class="timeline">
+  
+  
+  <h2 class="year">2025</h2>
+  
+  <article class="item">
+    <h3 class="title"><a href="/research/f2hf/">F2HF: Feed-forward network as a noisy head filter in vision transformer explanation</a></h3>
     
-    <a class="project-card" href="/research/f2hf/">
-        <div class="project-card-thumb">
-            
-            <img src="/img/f2hf/research_page_cover.jpg" alt="F2HF: Feed-Forward Network as a Noisy Head Filter in Vision Transformer Explanations">
-            
-        </div>
-        <div class="project-card-body">
-            <h3>F2HF: Feed-Forward Network as a Noisy Head Filter in Vision Transformer Explanations</h3>
-            <div class="meta">ICCIT 2025</div>
-            <div class="tldr">We propose F2HF, a novel interpretability method for Vision Transformers that uses the feed-forward network as an attention filter, achieving a 16.4% improvement in IoU over baseline methods by significantly reducing noise.</div>
-            <div class="tags">
-                
-                    
-                
-                    
-                
-                    
-                    <span class="tag">vision-transformers</span>
-                    
-                
-                    
-                    <span class="tag">interpretability</span>
-                    
-                
-                    
-                    <span class="tag">attention-mechanism</span>
-                    
-                
-                    
-                    <span class="tag">explainable-ai</span>
-                    
-                
-            </div>
-        </div>
-    </a>
+    <p class="tldr"><b>Abstract (TL;DR):</b> Uses the feed-forward network as an attention filter in Vision Transformers, improving IoU by 16.4% over baselines by cutting noise.</p>
     
+    <p class="meta">
+      <span><strong>I. Hossen</strong>, K. S. Alam &middot; ICCIT 2025</span>
+      <span class="links">
+        
+        <button class="toggle" onclick="this.classList.toggle('active'),this.closest('.item').querySelector('.panel--abstract').classList.toggle('open')">Abstract</button>
+        
+        
+        <a class="ico" href="https://ieeexplore.ieee.org/document/11491078" target="_blank" rel="noopener" data-tip="Paper (publisher page)" aria-label="Paper (publisher page)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>
+        </a>
+        
+        
+        <a class="ico" href="/research/f2hf/" data-tip="Research page" aria-label="Research page">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5A1.5 1.5 0 0 1 3.5 4H9a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H3.5A1.5 1.5 0 0 1 2 16.5zM22 5.5A1.5 1.5 0 0 0 20.5 4H15a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h6.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg>
+        </a>
+        
+      </span>
+    </p>
+    
+    <div class="panel panel--abstract">
+      <p><p>Vision Transformers have established themselves as the state-of-the-art method for computer vision tasks involving large datasets. Yet, the underlying mechanism behind their superior performance remains insufficiently understood. Several attempts have been made to understand the decision-making process of these models. Despite promising results, these methods frequently suffer from noisy outputs or exhibit limited faithfulness in their explanations. Our analysis reveals that a key limitation of existing interpretability methods lies in their inability to capture the Vision Transformer architecture completely. Recent research has revealed that the feed-forward network (FFD) acts as a token filter. Based on this finding, we designed an interpretability method incorporating a feed-forward network as an attention filter for each
+attention map. We named this method F2HF (Feed-Forward Head Filtering Saliency Generator). The baseline we worked on generated a single attention map by accumulating each block's attention map and multiplying that with classifier gradient heatmap. However, the addition of Feed-Forward filtering in the encoder attention map shows as much as 16.4% improvement of the IoU. Similarly, improvement was observed in precision and F1 score. In a subjective test, three human subjects blindly selected the less noisy heatmap for 500 images, and in 84% of the cases, they chose the saliency map generated by F2HF. The experiment and the method can be reproduced in a consumer-grade GPU (NVIDIA Tesla T4).</p>
+</p>
+    </div>
+    
+  </article>
+  
+  
 </div>
 
             </div>

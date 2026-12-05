@@ -3,6 +3,63 @@ layout: base.njk
 title: Imran Hossen
 ---
 
+<style>
+  body { position: relative; overflow-x: hidden; }
+  body::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 560px; z-index: -1; pointer-events: none;
+    background: radial-gradient(520px 320px at 78% 18%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 70%); }
+
+  /* Sections below the bio: template layout, sitewise fonts and colors */
+  section { margin-top: 4.5rem; }
+  .hero, .bio { margin-top: 0; }
+  section h2 { display: flex; align-items: center; gap: 18px; margin: 0 0 22px; }
+  section h2::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+  .motive-lede { color: var(--fg-dim); margin-bottom: 22px; }
+  .tag--accent { background: color-mix(in srgb, var(--accent) 15%, transparent); color: var(--accent); }
+
+  .motive { list-style: none; padding: 0; margin-bottom: 0; }
+  .motive li { padding: 12px 0; display: grid; grid-template-columns: 1fr; gap: 8px; justify-items: start; margin-bottom: 0; }
+  .motive strong { display: inline-block; padding: .15rem .65rem; border-radius: 999px; background: color-mix(in srgb, var(--accent) 15%, transparent); color: var(--accent); font: 500 .75rem var(--mono); line-height: 1.6; }
+  .motive span { color: var(--fg); opacity: .85; font-size: .9rem; line-height: 1.7; }
+
+  .timeline { list-style: none; position: relative; padding: 0 0 0 28px; margin-bottom: 0; }
+  .timeline::before { content: ""; position: absolute; left: 5px; top: 8px; bottom: 8px; width: 1px; background: var(--border); }
+  .timeline li { position: relative; display: grid; grid-template-columns: 100px 1fr; gap: 16px; padding: 12px 0; margin-bottom: 0; }
+  .timeline li::before {
+    content: ""; position: absolute; left: -28px; top: 22px; width: 11px; height: 11px;
+    border-radius: 50%; background: var(--bg); border: 2px solid var(--accent);
+  }
+  .timeline time { font-family: var(--mono); font-size: .8rem; color: var(--fg-dim); padding-top: 3px; }
+  .timeline span { font-size: .9rem; }
+
+  .path-head { display: grid; grid-template-columns: 1fr 28px 1fr; margin-bottom: 22px; }
+  .path-head > span:first-child { text-align: right; padding-right: 12px; }
+  .path-head > span:last-child { padding-left: 12px; }
+  .path { list-style: none; position: relative; display: grid; row-gap: 30px; padding: 0; margin-bottom: 0; }
+  .path::before { content: ""; position: absolute; left: 50%; top: 4px; bottom: 4px; width: 1px; background: var(--border); }
+  .path li { display: grid; grid-template-columns: 1fr 28px 1fr; align-items: start; margin-bottom: 0; }
+  .path .dot { grid-column: 2; grid-row: 1; justify-self: center; margin-top: 8px; width: 11px; height: 11px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); position: relative; z-index: 1; }
+  .path li.work .dot { border-color: var(--fg); }
+  .path .body { grid-row: 1; display: grid; gap: 2px; }
+  .path li.work .body { grid-column: 1; text-align: right; padding-right: 12px; }
+  .path li.edu .body { grid-column: 3; padding-left: 12px; }
+  .path .body strong { font-weight: 600; font-size: 1rem; line-height: 1.4; }
+  .path .meta { color: var(--fg-dim); font-size: .85rem; font-family: var(--mono); }
+  .path .when { font-family: var(--mono); font-size: .8rem; color: var(--fg-dim); }
+  .path .dur { font-family: var(--mono); font-size: .8rem; color: var(--accent); margin-top: 2px; }
+  .path .tag.m { display: none; }
+
+  @media (max-width: 720px) {
+    .motive li { gap: 6px; }
+    .timeline li { grid-template-columns: 1fr; gap: 0; }
+    .path-head { display: none; }
+    .path::before { left: 10px; }
+    .path li { grid-template-columns: 20px 1fr; }
+    .path .dot { grid-column: 1; }
+    .path li.work .body, .path li.edu .body { grid-column: 2; text-align: left; padding: 0 0 0 10px; }
+    .path .tag.m { display: inline-block; justify-self: start; margin-top: 4px; }
+  }
+</style>
+
 {% raw %}
 <section class="hero">
     <div class="hero-photo-wrap"><img class="hero-photo" src="/img/me.png" alt="Profile photo"></div>
@@ -56,41 +113,61 @@ title: Imran Hossen
     <a href="https://people.ucd.ie/rob.brennan">Prof. Dr. Rob Brennan</a> and <a
         href="https://www.maynoothuniversity.ie/people/gareth-jones">Prof. Dr. Gareth Jones</a>.
     My research focuses on <u>task-agnostic information value calculation for Machine Learning</u> models using information theory. In
-    addition, I work on neuroimaging, primarily in fMRI and EEG signal processing.
+    addition, I work on neuroimaging, primarily in <span class="tag tag--accent">fMRI</span> and <span class="tag tag--accent">EEG</span> signal processing.
     As hobby, I enjoy VLSI design and robotics (just the decision making part). 
 
     <br>
     <br>
     My primary research interest is <b>Machine Learning Interpertability</b> i.e., <i>how</i> the decisions are made by the model.
-
-    <br><br>
-    
-    <h3>Research Motivation</h3>
-    My interest in pursuing a research career is motivated by these three topics:
-    <ul style="list-style-type: disc; margin-left: 15px; line-height: 1.5; justify-content: flex-start; align-items: flex-start; text-align: left;">
-        <li><b>Model Understanding</b>: Understanding the fundamental principles behind machine learning models and their decision-making processes.</li>
-        <li><b>Mini Memory-Complimentary chip</b>: For person with dementia or alzheimer's disease, can we develop any complementary device that can act as an unit of memory for them? It might not have to be as advanced as a human memory, but just to remember their loved ones, and their daily survival tasks. My drive for this topic is due to my grandfather who recently got diagnosed with dementia.</li>
-        <li><b>Quantum Principles in Neuroscience</b>: Along with the electrical principal of brain, how can we accomodate quantum principles understanding more aspect of the brain's functioning?</li>
-    </ul>
-
-
 </section>
-<section class="mt-2">
+
+<section>
+    <h2>Research Motivation</h2>
+    <p class="motive-lede">My interest in pursuing a research career is motivated by these three topics:</p>
+    <ul class="motive">
+        <li><strong>Complimentary Memory Chip for Face Recognition</strong><span>For person with dementia or alzheimer's disease, can we develop any complementary device that can act as an unit of memory for them? It might not have to be as advanced as a human memory, but just to remember their loved ones, and their daily survival tasks. My drive for this topic is due to my grandfather who recently got diagnosed with dementia.</span></li>
+        <li><strong>Model Understanding</strong><span>Understanding the fundamental principles behind machine learning models and their decision-making processes.</span></li>
+        <li><strong>Quantum Principles of Brain</strong><span>Along with the electrical principles of the brain, how can we accommodate quantum principles to understand more aspects of the brain's functioning?</span></li>
+    </ul>
+</section>
+
+<section>
+    <h2>Career</h2>
+    <div class="path-head"><span><span class="tag">Work</span></span><i></i><span><span class="tag tag--accent">Education</span></span></div>
+    <ol class="path" id="path">
+        <li class="edu" data-start="2026-05" data-end="2027-05"><span class="dot"></span><div class="body"><strong>Research Master's in Computer Science</strong><span class="meta">University College Dublin</span><span class="when">May 2026 – May 2027 (expected)</span><span class="tag m tag--accent">Education</span></div></li>
+        <li class="work" data-start="2025-11" data-end="2026-06"><span class="dot"></span><div class="body"><strong>Software QA Engineer</strong><span class="meta">Enosis Solutions</span><span class="when">Nov 2025 – Jun 2026</span><span class="tag m">Work</span></div></li>
+        <li class="work" data-start="2024-12" data-end="2026-01"><span class="dot"></span><div class="body"><strong>Machine Learning Engineer</strong><span class="meta">Freelance, Remote</span><span class="when">Dec 2024 – Jan 2026</span><span class="tag m">Work</span></div></li>
+        <li class="edu" data-start="2020-01" data-end="2025-09"><span class="dot"></span><div class="body"><strong>BSc in Computer Science and Engineering</strong><span class="meta">Khulna University of Engineering and Technology</span><span class="when">Jan 2020 – Sep 2025</span><span class="tag m tag--accent">Education</span></div></li>
+    </ol>
+</section>
+
+<section>
     <h2>News</h2>
-    <ul class="news-list">
-        <li><span class="news-date">May 2026</span>
-            <span>Started my research master's degree in University College Dublin</span>
-        </li>
-        <li><span class="news-date">May 2026</span>
-            <span>Resigned from my role as a Software QA Engineer at <a target="_blank" rel="noopener" href="https://enosisbd.com/">Enosis Solutions Ltd.</a></span>
-        </li>
-        <li><span class="news-date">Dec 2025</span>
-            <span>Presented <a href="/research/f2hf">“F2HF: Feed-forward network as a noisy head filter for
-                    vision transformer explanation”</a> at 28th ICCIT 2025 in Cox's Bazar, Bangladesh</span>
-        </li>
-        <li><span class="news-date">Dec 2025</span>
-            <span>Started my role as a Software QA Engineer at <a target="_blank" rel="noopener" href="https://enosisbd.com/">Enosis Solutions Ltd.</a></span>
-        </li>
+    <ul class="timeline">
+        <li><time>May 2026</time><span>Started my research master's degree in University College Dublin</span></li>
+        <li><time>May 2026</time><span>Resigned from my role as a Software QA Engineer at <a href="https://enosisbd.com/" target="_blank" rel="noopener">Enosis Solutions Ltd.</a></span></li>
+        <li><time>Dec 2025</time><span>Presented <a href="/research/f2hf">"F2HF: Feed-forward network as a noisy head filter for vision transformer explanation"</a> at 28th ICCIT 2025 in Cox's Bazar, Bangladesh</span></li>
+        <li><time>Dec 2025</time><span>Started my role as a Software QA Engineer at <a href="https://enosisbd.com/" target="_blank" rel="noopener">Enosis Solutions Ltd.</a></span></li>
     </ul>
 </section>
 {% endraw %}
+
+<script>
+  // Career: newest first, sorted by end date then start date
+  (function () {
+    const mi = v => { const [y, m] = v.split('-').map(Number); return y * 12 + m - 1; };
+    const list = document.getElementById('path');
+    [...list.children]
+      .sort((a, b) => mi(b.dataset.end) - mi(a.dataset.end) || mi(b.dataset.start) - mi(a.dataset.start))
+      .forEach(li => list.appendChild(li));
+  })();
+  document.querySelectorAll('#path li').forEach(li => {
+    const [ys, ms] = li.dataset.start.split('-').map(Number), [ye, me] = li.dataset.end.split('-').map(Number);
+    const n = (ye * 12 + me) - (ys * 12 + ms) + 1, y = Math.floor(n / 12), m = n % 12;
+    const d = document.createElement('span');
+    d.className = 'dur';
+    d.textContent = [y && y + (y > 1 ? 'yrs' : 'yr'), m && m + 'mo'].filter(Boolean).join(' ');
+    li.querySelector('.body').appendChild(d);
+  });
+</script>
