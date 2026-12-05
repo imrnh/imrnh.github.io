@@ -2,30 +2,70 @@
 layout: base.njk
 title: Projects · Imran Hossen
 ---
+<style>
+  .project-list { border-top: 1px solid var(--border); margin-top: 1.5rem; }
+  .project-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 44px 1fr 220px;
+    gap: 28px;
+    align-items: center;
+    padding: 26px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .row-num { font-family: var(--mono); font-size: .8rem; color: var(--fg-dim); }
+  .row-title { margin: 0; }
+  .row-title a { color: var(--fg); text-decoration: none; transition: color .15s; }
+  .row-title a::after { content: ""; position: absolute; inset: 0; }
+  .project-row:hover .row-title a { color: var(--accent); }
+  .row-body .meta { margin-bottom: .5rem; }
+  .row-tldr { font-size: .88rem; color: var(--fg-dim); margin: 0 0 .75rem; max-width: 560px; }
+  .row-foot { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; position: relative; z-index: 1; }
+  .row-foot .tags { display: flex; gap: .3rem; flex-wrap: wrap; }
+  .row-links { display: flex; gap: 14px; }
+  .row-links a { font-family: var(--mono); font-size: .8rem; color: var(--accent); text-decoration: none; }
+  .row-links a:hover { text-decoration: underline; }
+  .row-thumb {
+    width: 220px; aspect-ratio: 3 / 2; border-radius: var(--radius); overflow: hidden;
+    background: color-mix(in srgb, var(--border) 40%, var(--bg));
+    position: relative; z-index: 1;
+  }
+  .row-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  @media(max-width:600px) {
+    .project-row { grid-template-columns: 1fr; gap: 8px; padding: 20px 0; align-items: start; }
+    .row-thumb { width: 100%; aspect-ratio: 16 / 9; }
+  }
+</style>
 <div class="article-header">
     <h1>Projects</h1>
-    <p class="text-dim">Research projects on AI alignment, LLM reasoning, and more.</p>
+    <p class="text-dim">Machine learning projects in computer vision, generative models, and applied ML systems.</p>
 </div>
-<div class="project-grid">
+<div class="project-list">
     {% for project in collections.projects | sortProjects %}
-    <a class="project-card" href="{{ project.url }}">
-        <div class="project-card-thumb">
-            {% if project.data.image %}
-            <img src="{{ project.data.image }}" alt="{{ project.data.title }}">
-            {% endif %}
-        </div>
-        <div class="project-card-body">
-            <h3>{{ project.data.title }}</h3>
-            <div class="meta">{{ project.data.subtitle }}</div>
-            <div class="tldr">{{ project.data.tldr }}</div>
-            <div class="tags">
-                {% for tag in project.data.tags %}
-                    {% if tag != "projects" %}
-                    <span class="tag">{{ tag }}</span>
-                    {% endif %}
-                {% endfor %}
+    <div class="project-row">
+        <span class="row-num">0{{ loop.index }}</span>
+        <div class="row-body">
+            <h3 class="row-title"><a href="{{ project.url }}">{{ project.data.title }}</a></h3>
+            {% if project.data.subtitle %}<div class="meta">{{ project.data.subtitle }}</div>{% endif %}
+            <p class="row-tldr">{{ project.data.tldr }}</p>
+            <div class="row-foot">
+                <div class="tags">
+                    {% for tag in project.data.tags %}
+                    {% if tag != "projects" %}<span class="tag">{{ tag }}</span>{% endif %}
+                    {% endfor %}
+                </div>
+                <div class="row-links">
+                    {% if project.data.github_link %}<a href="{{ project.data.github_link }}" target="_blank" rel="noopener">Code ↗</a>{% endif %}
+                    {% if project.data.demo_link %}<a href="{{ project.data.demo_link }}" target="_blank" rel="noopener">Demo ↗</a>{% endif %}
+                    {% if project.data.arxiv_link %}<a href="{{ project.data.arxiv_link }}" target="_blank" rel="noopener">arXiv ↗</a>{% endif %}
+                    {% if project.data.paper_link %}<a href="{{ project.data.paper_link }}" target="_blank" rel="noopener">Paper ↗</a>{% endif %}
+                </div>
             </div>
         </div>
-    </a>
+        <div class="row-thumb">
+            {% if project.data.image %}<img src="{{ project.data.image }}" alt="{{ project.data.title }}">{% endif %}
+        </div>
+    </div>
     {% endfor %}
 </div>

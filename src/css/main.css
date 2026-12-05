@@ -17,7 +17,7 @@
     --radius: 8px;
     --mono: 'JetBrains Mono', ui-monospace, monospace;
     --sans: "Google Sans", sans-serif, system-ui, -apple-system, sans-serif;
-    --max-w: 780px
+    --max-w: 830px
 }
 
 [data-theme=light] {
@@ -39,7 +39,7 @@ body {
     font-family: var(--sans);
     background: var(--bg);
     color: var(--fg);
-    line-height: 1.7;
+    line-height: 1.66;
     -webkit-font-smoothing: antialiased
 }
 
@@ -672,6 +672,24 @@ main {
 
 .cv-entry ul li {
     margin-bottom: .2rem
+}
+
+.cv-skills {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .9rem
+}
+
+.cv-skills td {
+    padding: .2rem 0;
+    vertical-align: top
+}
+
+.cv-skills td:first-child {
+    white-space: nowrap;
+    padding-right: 2.5rem;
+    font-weight: 700;
+    color: var(--fg)
 }
 
 .cv-lang-grid {

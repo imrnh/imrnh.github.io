@@ -40,151 +40,180 @@
         </nav>
         <main>
             <div class="container">
-                <div class="article-header">
+                <style>
+  .project-list { border-top: 1px solid var(--border); margin-top: 1.5rem; }
+  .project-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 44px 1fr 220px;
+    gap: 28px;
+    align-items: center;
+    padding: 26px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .row-num { font-family: var(--mono); font-size: .8rem; color: var(--fg-dim); }
+  .row-title { margin: 0; }
+  .row-title a { color: var(--fg); text-decoration: none; transition: color .15s; }
+  .row-title a::after { content: ""; position: absolute; inset: 0; }
+  .project-row:hover .row-title a { color: var(--accent); }
+  .row-body .meta { margin-bottom: .5rem; }
+  .row-tldr { font-size: .88rem; color: var(--fg-dim); margin: 0 0 .75rem; max-width: 560px; }
+  .row-foot { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; position: relative; z-index: 1; }
+  .row-foot .tags { display: flex; gap: .3rem; flex-wrap: wrap; }
+  .row-links { display: flex; gap: 14px; }
+  .row-links a { font-family: var(--mono); font-size: .8rem; color: var(--accent); text-decoration: none; }
+  .row-links a:hover { text-decoration: underline; }
+  .row-thumb {
+    width: 220px; aspect-ratio: 3 / 2; border-radius: var(--radius); overflow: hidden;
+    background: color-mix(in srgb, var(--border) 40%, var(--bg));
+    position: relative; z-index: 1;
+  }
+  .row-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  @media(max-width:600px) {
+    .project-row { grid-template-columns: 1fr; gap: 8px; padding: 20px 0; align-items: start; }
+    .row-thumb { width: 100%; aspect-ratio: 16 / 9; }
+  }
+</style>
+<div class="article-header">
     <h1>Projects</h1>
-    <p class="text-dim">Research projects on AI alignment, LLM reasoning, and more.</p>
+    <p class="text-dim">Machine learning projects in computer vision, generative models, and applied ML systems.</p>
 </div>
-<div class="project-grid">
+<div class="project-list">
     
-    <a class="project-card" href="/projects/tennis-player-analysis/">
-        <div class="project-card-thumb">
-            
-            <img src="/img/tennis/project_demonstration.gif" alt="Tennis Serve Extraction and Gameplay Analysis">
-            
-        </div>
-        <div class="project-card-body">
-            <h3>Tennis Serve Extraction and Gameplay Analysis</h3>
+    <div class="project-row">
+        <span class="row-num">01</span>
+        <div class="row-body">
+            <h3 class="row-title"><a href="/projects/tennis-player-analysis/">Tennis Serve Extraction and Gameplay Analysis</a></h3>
             <div class="meta">Computer Vision &amp; Deep Learning Pipeline</div>
-            <div class="tldr">A multi-model deep learning pipeline to extract court keypoints, track players, analyze ball trajectories, and classify serve types in real-time.</div>
-            <div class="tags">
-                
+            <p class="row-tldr">A multi-model deep learning pipeline to extract court keypoints, track players, analyze ball trajectories, and classify serve types in real-time.</p>
+            <div class="row-foot">
+                <div class="tags">
                     
-                
+                    
                     
                     <span class="tag">computer-vision</span>
                     
-                
-                    
                     <span class="tag">yolo</span>
-                    
-                
                     
                     <span class="tag">transformers</span>
                     
-                
-                    
                     <span class="tag">deep-learning</span>
                     
-                
+                </div>
+                <div class="row-links">
+                    <a href="https://github.com/imrnh/tennis_player_analysis" target="_blank" rel="noopener">Code ↗</a>
+                    
+                    
+                    
+                </div>
             </div>
         </div>
-    </a>
-    
-    <a class="project-card" href="/projects/virtual-try-on/">
-        <div class="project-card-thumb">
-            
-            <img src="/img/vilt/1.png" alt="Virtual Try-On Model with Mutual Self-Attention">
-            
+        <div class="row-thumb">
+            <img src="/img/tennis/project_demonstration.gif" alt="Tennis Serve Extraction and Gameplay Analysis">
         </div>
-        <div class="project-card-body">
-            <h3>Virtual Try-On Model with Mutual Self-Attention</h3>
+    </div>
+    
+    <div class="project-row">
+        <span class="row-num">02</span>
+        <div class="row-body">
+            <h3 class="row-title"><a href="/projects/virtual-try-on/">Virtual Try-On Model with Mutual Self-Attention</a></h3>
             <div class="meta">Dual U-Net Diffusion Model</div>
-            <div class="tldr">A two-stage, dual-U-Net diffusion model that transfers garments from product photos onto target people images using mutual self-attention.</div>
-            <div class="tags">
-                
+            <p class="row-tldr">A two-stage, dual-U-Net diffusion model that transfers garments from product photos onto target people images using mutual self-attention.</p>
+            <div class="row-foot">
+                <div class="tags">
                     
-                
+                    
                     
                     <span class="tag">generative-ai</span>
                     
-                
-                    
                     <span class="tag">diffusion-models</span>
-                    
-                
                     
                     <span class="tag">self-attention</span>
                     
-                
-                    
                     <span class="tag">try-on</span>
                     
-                
+                </div>
+                <div class="row-links">
+                    <a href="https://github.com/imrnh/vilt" target="_blank" rel="noopener">Code ↗</a>
+                    <a href="https://vilt.vercel.app" target="_blank" rel="noopener">Demo ↗</a>
+                    
+                    
+                </div>
             </div>
         </div>
-    </a>
-    
-    <a class="project-card" href="/projects/autimate/">
-        <div class="project-card-thumb">
-            
-            <img src="/img/autimate/behavioral_analysis_system_design.png" alt="AutiMate: Early Stage Autism Screening &amp; Therapy Platform">
-            
+        <div class="row-thumb">
+            <img src="/img/vilt/1.png" alt="Virtual Try-On Model with Mutual Self-Attention">
         </div>
-        <div class="project-card-body">
-            <h3>AutiMate: Early Stage Autism Screening &amp; Therapy Platform</h3>
+    </div>
+    
+    <div class="project-row">
+        <span class="row-num">03</span>
+        <div class="row-body">
+            <h3 class="row-title"><a href="/projects/autimate/">AutiMate: Early Stage Autism Screening &amp; Therapy Platform</a></h3>
             <div class="meta">AI-Powered Microservices Application</div>
-            <div class="tldr">A serverless microservices platform for fast, reliable early-stage autism screening and interactive drawing therapy for kids.</div>
-            <div class="tags">
-                
+            <p class="row-tldr">A serverless microservices platform for fast, reliable early-stage autism screening and interactive drawing therapy for kids.</p>
+            <div class="row-foot">
+                <div class="tags">
                     
-                
+                    
                     
                     <span class="tag">autism-screening</span>
                     
-                
-                    
                     <span class="tag">serverless</span>
-                    
-                
                     
                     <span class="tag">microservices</span>
                     
-                
-                    
                     <span class="tag">spring-boot</span>
-                    
-                
                     
                     <span class="tag">vuejs</span>
                     
-                
+                </div>
+                <div class="row-links">
+                    <a href="https://github.com/imrnh/autimate" target="_blank" rel="noopener">Code ↗</a>
+                    
+                    
+                    
+                </div>
             </div>
         </div>
-    </a>
-    
-    <a class="project-card" href="/projects/classical-style-transfer/">
-        <div class="project-card-thumb">
-            
-            <img src="/img/style-transfer/generated_output.png" alt="Classical Style Transfer Without Neural Networks">
-            
+        <div class="row-thumb">
+            <img src="/img/autimate/behavioral_analysis_system_design.png" alt="AutiMate: Early Stage Autism Screening &amp; Therapy Platform">
         </div>
-        <div class="project-card-body">
-            <h3>Classical Style Transfer Without Neural Networks</h3>
+    </div>
+    
+    <div class="project-row">
+        <span class="row-num">04</span>
+        <div class="row-body">
+            <h3 class="row-title"><a href="/projects/classical-style-transfer/">Classical Style Transfer Without Neural Networks</a></h3>
             <div class="meta">Patch-based Texture Synthesis</div>
-            <div class="tldr">Performs high-quality image style transfer purely through patch-based texture matching and classical statistics, without deep learning.</div>
-            <div class="tags">
-                
+            <p class="row-tldr">Performs high-quality image style transfer purely through patch-based texture matching and classical statistics, without deep learning.</p>
+            <div class="row-foot">
+                <div class="tags">
                     
-                
+                    
                     
                     <span class="tag">style-transfer</span>
                     
-                
-                    
                     <span class="tag">classical-computer-vision</span>
-                    
-                
                     
                     <span class="tag">texture-synthesis</span>
                     
-                
-                    
                     <span class="tag">parallel-computing</span>
                     
-                
+                </div>
+                <div class="row-links">
+                    <a href="https://github.com/imrnh/classical_style_transfer" target="_blank" rel="noopener">Code ↗</a>
+                    
+                    
+                    
+                </div>
             </div>
         </div>
-    </a>
+        <div class="row-thumb">
+            <img src="/img/style-transfer/generated_output.png" alt="Classical Style Transfer Without Neural Networks">
+        </div>
+    </div>
     
 </div>
 
